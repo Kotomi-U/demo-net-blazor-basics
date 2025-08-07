@@ -1,0 +1,34 @@
+﻿@using System.ComponentModel.DataAnnotations
+
+<EditForm Model="@person" OnValidSubmit="HandleValidSubmit">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+
+    <label>Name:</label>
+    <InputText @bind-Value="person.Name" />
+    <ValidationMessage For="@(() => person.Name)" />
+
+    <label>Email:</label>
+    <InputText @bind-Value="person.Email" />
+    <ValidationMessage For="@(() => person.Email)" />
+
+    <button type="submit">Submit</button>
+</EditForm>
+
+@code {
+    private Person person = new();
+
+    void HandleValidSubmit()
+    {
+        // Handle form submission
+    }
+
+    public class Person
+    {
+        [Required]
+        public string Name { get; set; }
+
+        [Required, EmailAddress]
+        public string Email { get; set; }
+    }
+}
